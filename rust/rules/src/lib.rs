@@ -4,6 +4,7 @@
 // https://github.com/InfinityMP/NobodyPlaysLonelyNow (its additional terms: npln/ADDITIONAL-TERMS.md).
 //! DeluxeKartMP on the shared NPLN engine: its names ([`PRODUCT`]), how the game signs in, and its players' VR ([`vr`]).
 
+pub mod names;
 pub mod vr;
 
 use std::sync::{Arc, Mutex};
