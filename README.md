@@ -17,17 +17,20 @@ There is nothing to install from here: online play is part of InfinityMP's build
 3. Pick a server, go back to **Play** and press **Start game**.
 4. In the game, open the online menu: race worldwide, open a room for friends, or join one with its Room ID.
 
+On a Nintendo Switch, with your own copy of the game: the Infinity app on the console installs `nx-patch.zip`, which is in
+every release after 0.4.5. [`nx/`](nx/README.md) has its source and says how it works.
+
 ## Host a server
 
 On Linux, with Docker:
 
-    git clone --recurse-submodules https://github.com/InfinityMP/DeluxeKartMP.git
+    git clone --recurse-submodules https://github.com/anarqz/DeluxeKartMP.git
     cd DeluxeKartMP
     cp .env.example .env      # set DELUXEKARTMP_PUBLIC_IP
     docker compose up -d --build
 
 Anywhere else, take `server` (Linux x86-64) or `server.exe` (Windows) from the
-[latest release](https://github.com/InfinityMP/DeluxeKartMP/releases/latest) and run `server host --public-ip <your IP>`. The first start creates the keys, the
+[latest release](https://github.com/anarqz/DeluxeKartMP/releases/latest) and run `server host --public-ip <your IP>`. The first start creates the keys, the
 certificate and the settings in the data folder; `server host --help` lists every option.
 
 Open these ports, and forward them on a home router:
@@ -88,7 +91,7 @@ rest is the shared [NobodyPlaysLonelyNow](https://github.com/InfinityMP/NobodyPl
 
 ## License
 
-GNU AGPL-3.0-or-later (`LICENSE`), with NobodyPlaysLonelyNow's additional terms (`npln/ADDITIONAL-TERMS.md`) for the
+The Switch patch in `nx/`: GNU GPL-3.0-or-later (`nx/LICENSE`). Everything else: GNU AGPL-3.0-or-later (`LICENSE`), with NobodyPlaysLonelyNow's additional terms (`npln/ADDITIONAL-TERMS.md`) for the
 engine it is built on. Built on NobodyPlaysLonelyNow by anarqz, https://github.com/InfinityMP/NobodyPlaysLonelyNow
 
 Whoever runs a modified version of this server for players must offer them its source (AGPL section 13). Earlier versions, up to commit

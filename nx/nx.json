@@ -1,0 +1,12 @@
+{
+ "name": "DeluxeKartMP",
+ "repo": "anarqz/DeluxeKartMP",
+ "game": "deluxekartmp",
+ "game_id": "0100152000022000",
+ "game_versions": [
+  "4.0.1"
+ ],
+ "identity": "https://id.infinitymp.dev",
+ "server": "https://deluxekartmp.infinitymp.dev",
+ "certificate_name": "gamesync.npln.nintendo.net"
+}

@@ -8,4 +8,5 @@ local/
 *.db-shm
 *.db-wal
 rust/target/
+__pycache__/
 deluxekartmp-data/

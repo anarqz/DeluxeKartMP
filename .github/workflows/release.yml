@@ -1,8 +1,8 @@
-# The server's release, built from source on GitHub's runners.
+# The release of the server and of the patch for the Switch (nx/README.md), built from source on GitHub's runners.
 #
 # Pushing the tag v<VERSION> tests and builds the server for Linux x86-64 and Windows, then publishes
-# deluxekartmp-server-<version>.zip and SHA256SUMS, with that version's CHANGELOG.md entry as the notes.
-# Run by hand, it only builds.
+# deluxekartmp-server-<version>.zip, nx-patch.zip and SHA256SUMS, with that version's CHANGELOG.md entry as the notes.
+# Run by hand, it only builds. The repository secret NX_KEY signs nx-patch.zip; only a tag's run gets it.
 name: Release
 
 on:
@@ -42,8 +42,32 @@ jobs:
             rust/target/release/server.exe
           if-no-files-found: error
 
+  switch:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test and build the patch for the Switch
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+          KEY: ${{ github.ref_type == 'tag' && secrets.NX_KEY || '' }}
+        run: |
+          python -m pip install --quiet cryptography==44.0.3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $sign = @()
+          if ($env:KEY) { Set-Content "$env:RUNNER_TEMP/nx.key" $env:KEY; $sign = '--key', "$env:RUNNER_TEMP/nx.key" }
+          elseif ($env:TAG) { throw 'a release needs the secret NX_KEY, to sign nx-patch.zip' }
+          python nx/build.py @sign
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nx-patch
+          path: rust/target/nx/nx-patch.zip
+          if-no-files-found: error
+
   release:
-    needs: build
+    needs: [build, switch]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -64,7 +88,8 @@ jobs:
           cp -r README.md LICENSE NOTICE.md CHANGELOG.md VERSION deploy "$root/"
           "$root/server" host --help > /dev/null
           zip -qr "dist/$root.zip" "$root"
-          (cd dist && sha256sum "$root.zip" > SHA256SUMS && cat SHA256SUMS)
+          cp built/nx-patch/nx-patch.zip dist/
+          (cd dist && sha256sum *.zip > SHA256SUMS && cat SHA256SUMS)
           awk -v v="$v" '$1 == "##" { f = ($2 == v); next } f' CHANGELOG.md > notes.md
           grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no entry for $v"; exit 1; }
       - uses: actions/upload-artifact@v7
