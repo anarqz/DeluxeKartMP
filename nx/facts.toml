@@ -1,0 +1,29 @@
+# Written by `build.py look` from a copy of the game: names of the system's functions, and numbers. Keep it with your patch.
+
+[[build]]
+version = "4.0.1"  # as the console shows it
+build_id = "158c0c7399aabd7bf83795c2ef3484c7"
+build_id_at = 0x11ac214
+places = { nnMain = 0x3d9fb8, malloc = 0x58294c, free = 0x5829a4, _Znwm = 0x5fa960, nninitStartup = 0x3d9fb4 }
+calls = [
+    "_ZN2nn6socket11GetAddrInfoEPKcS2_PK8addrinfoPPS3_",
+    "_ZN2nn6socket13GetHostByNameEPKc",
+    "_ZN2nn6socket6SendToEiPKvmiPK8sockaddrj",
+    "_ZN2nn6socket7ConnectEiPK8sockaddrj",
+    "_ZN2nn6socket8RecvFromEiPvmiP8sockaddrPj",
+    "_ZN2nn7account11GetNicknameEPNS0_8NicknameERKNS0_3UidE",
+    "_ZN2nn7account12AsyncContext14GetSystemEventEPNS_2os11SystemEventE",
+    "_ZN2nn7account12AsyncContext6CancelEv",
+    "_ZN2nn7account12AsyncContext7HasDoneEPb",
+    "_ZN2nn7account12AsyncContext9GetResultEv",
+    "_ZN2nn7account26GetNetworkServiceAccountIdEPNS0_23NetworkServiceAccountIdERKNS0_10UserHandleE",
+    "_ZN2nn7account32IsNetworkServiceAccountAvailableEPbRKNS0_10UserHandleE",
+    "_ZN2nn7account36EnsureNetworkServiceAccountAvailableERKNS0_10UserHandleE",
+    "_ZN2nn7account37LoadNetworkServiceAccountIdTokenCacheEPmPcmRKNS0_10UserHandleE",
+    "_ZN2nn7account44EnsureNetworkServiceAccountIdTokenCacheAsyncEPNS0_12AsyncContextERKNS0_10UserHandleE",
+    "nnsocketConnect",
+    "nnsocketGetHostByNameWithOptions",
+    "nnsslConnectionCreate",
+    "nnsslConnectionDoHandshakeWithCertBuffer",
+    "nnsslConnectionSetHostName",
+]

@@ -47,6 +47,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - name: Test and build the patch for the Switch
         shell: pwsh
         env:
@@ -58,12 +63,12 @@ jobs:
           $sign = @()
           if ($env:KEY) { Set-Content "$env:RUNNER_TEMP/nx.key" $env:KEY; $sign = '--key', "$env:RUNNER_TEMP/nx.key" }
           elseif ($env:TAG) { throw 'a release needs the secret NX_KEY, to sign nx-patch.zip' }
-          python nx/build.py @sign
+          python infinity-sdk/switch/build.py make nx @sign
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         with:
           name: nx-patch
-          path: rust/target/nx/nx-patch.zip
+          path: rust/target/nx/deluxekartmp/nx-patch.zip
           if-no-files-found: error
 
   release:
