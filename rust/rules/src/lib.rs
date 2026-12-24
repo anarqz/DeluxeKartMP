@@ -2,7 +2,8 @@
 // Copyright (C) 2026 anarqz and contributors. Part of DeluxeKartMP: https://github.com/InfinityMP/DeluxeKartMP
 // Free software under the GNU AGPL v3 or later (LICENSE). Built on NobodyPlaysLonelyNow by anarqz,
 // https://github.com/InfinityMP/NobodyPlaysLonelyNow (its additional terms: npln/ADDITIONAL-TERMS.md).
-//! DeluxeKartMP on the shared NPLN engine: its names ([`PRODUCT`]), how the game signs in, and its players' VR ([`vr`]).
+//! DeluxeKartMP on the shared NPLN engine: its names ([`PRODUCT`]), how the game signs in, its players' VR ([`vr`]),
+//! and the gamertag as the only name others see ([`names`]).
 
 pub mod names;
 pub mod vr;
@@ -99,6 +100,8 @@ pub fn game(args: &[String]) -> NexGame {
         watch,
         kind,
         rooms,
+        // Others are shown each player by its gamertag, never by a name typed into its game ([`names`]).
+        common_data: Some(Arc::new(names::check)),
     }
 }
 

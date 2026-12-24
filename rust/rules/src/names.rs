@@ -26,30 +26,25 @@ const STAND_IN_MII: [u8; 0x5c] = [
     0x00, 0x04, 0x0a, 0x00, 0x00, 0x04, 0x0a, 0x00, 0x04, 0x02, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00,
 ];
 
-/// What a player's common data says of its name.
-#[derive(Debug, PartialEq, Eq)]
-pub enum Card {
-    /// It names the player by `gamertag`, both as the account and as the Mii: kept as it is.
-    Gamertag(Vec<u8>),
-    /// It names the player otherwise. `claimed`: what it says, for the log. `fixed`: the same card with the gamertag.
-    Other { claimed: String, fixed: Vec<u8> },
-}
+use npln_server::Named;
 
-/// What `data`, uploaded by the player whose ticket names `gamertag`, says of its name.
-pub fn check(gamertag: &str, data: &[u8]) -> Card {
+/// What `data`, uploaded by the player whose ticket names `gamertag`, says of its name: [`Named::Gamertag`] when it
+/// names the player by `gamertag`, both as the account and as the Mii; otherwise [`Named::Other`], with what it says
+/// (`claimed`, for the log) and the same card with the gamertag (`fixed`, what others are shown).
+pub fn check(gamertag: &str, data: &[u8]) -> Named {
     if data.len() < CARD {
         let mut fixed = vec![0; CARD];
         fixed[MII..NICKNAME].copy_from_slice(&STAND_IN_MII);
         name(&mut fixed, gamertag);
-        return Card::Other { claimed: "(unreadable)".into(), fixed };
+        return Named::Other { claimed: "(unreadable)".into(), fixed };
     }
     let mut fixed = data.to_vec();
     name(&mut fixed, gamertag);
     if fixed == data {
-        return Card::Gamertag(fixed);
+        return Named::Gamertag(fixed);
     }
     let claimed = format!("account {:?}, Mii {:?}", nickname(data), mii_name(data));
-    Card::Other { claimed, fixed }
+    Named::Other { claimed, fixed }
 }
 
 /// Names the card after `gamertag`: the account's nickname in full, the Mii cut to its 10 characters.
@@ -101,47 +96,47 @@ mod tests {
     #[test]
     fn a_card_named_after_the_gamertag_is_kept() {
         let data = card("Halochist8", "Halochist8742");
-        assert_eq!(check("Halochist8742", &data), Card::Gamertag(data.clone()));
+        assert_eq!(check("Halochist8742", &data), Named::Gamertag(data.clone()));
         let short = card("Ana", "Ana");
-        assert_eq!(check("Ana", &short), Card::Gamertag(short.clone()));
+        assert_eq!(check("Ana", &short), Named::Gamertag(short.clone()));
     }
 
     #[test]
     fn another_name_is_claimed_and_fixed() {
         // What MK8-online sent before: the Mii's name as the account's.
         let data = card("Slur", "Slur");
-        let Card::Other { claimed, fixed } = check("Halochist8742", &data) else { panic!("kept") };
+        let Named::Other { claimed, fixed } = check("Halochist8742", &data) else { panic!("kept") };
         assert_eq!(claimed, r#"account "Slur", Mii "Slur""#);
         assert_eq!(fixed, card("Halochist8", "Halochist8742"));
-        assert_eq!(check("Halochist8742", &fixed), Card::Gamertag(fixed.clone()));
+        assert_eq!(check("Halochist8742", &fixed), Named::Gamertag(fixed.clone()));
         // Everything but the names stays: country, the Mii's looks, what comes after.
         assert_eq!(fixed[..MII_NAME], data[..MII_NAME]);
         assert_eq!(fixed[MII_NAME + 22..NICKNAME], data[MII_NAME + 22..NICKNAME]);
         assert_eq!(fixed[NICKNAME + NICKNAME_SIZE..], data[NICKNAME + NICKNAME_SIZE..]);
         // Only one of the two names, or another case, is still another name.
         for (mii, account) in [("Halochist8", "Slur"), ("Slur", "Halochist8742"), ("halochist8", "halochist8742")] {
-            assert!(matches!(check("Halochist8742", &card(mii, account)), Card::Other { .. }), "{mii} {account}");
+            assert!(matches!(check("Halochist8742", &card(mii, account)), Named::Other { .. }), "{mii} {account}");
         }
         // A name past its end, or bytes left after the end, is another name too.
         let mut tail = card("Halochist8", "Halochist8742");
         tail[NICKNAME + 20] = b'x';
-        assert!(matches!(check("Halochist8742", &tail), Card::Other { .. }));
+        assert!(matches!(check("Halochist8742", &tail), Named::Other { .. }));
     }
 
     #[test]
     fn a_card_that_cant_be_read_becomes_a_plain_one() {
-        let Card::Other { claimed, fixed } = check("Ana", &[1, 2, 3]) else { panic!("kept") };
+        let Named::Other { claimed, fixed } = check("Ana", &[1, 2, 3]) else { panic!("kept") };
         assert_eq!(claimed, "(unreadable)");
         assert_eq!(fixed.len(), CARD);
         assert_eq!((nickname(&fixed), mii_name(&fixed)), ("Ana".into(), "Ana".into()));
-        assert_eq!(check("Ana", &fixed), Card::Gamertag(fixed.clone()));
+        assert_eq!(check("Ana", &fixed), Named::Gamertag(fixed.clone()));
     }
 
     #[test]
     fn claimed_names_are_printable_in_the_log() {
         let mut data = card("Ana", "Ana");
         data[NICKNAME..NICKNAME + 3].copy_from_slice(b"\n\xff\"");
-        let Card::Other { claimed, .. } = check("Ana", &data) else { panic!("kept") };
+        let Named::Other { claimed, .. } = check("Ana", &data) else { panic!("kept") };
         assert!(!claimed.contains('\n') && claimed.starts_with("account \"\\n"), "{claimed}");
     }
 }

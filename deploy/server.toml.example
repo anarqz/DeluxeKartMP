@@ -42,6 +42,10 @@ port = 44300
 public_host = "203.0.113.5"
 nat_check = ["203.0.113.5:44300", "203.0.113.5:44302"]
 relay_port = 12525
+# Others only ever see a player's gamertag. A game that shows another name is kicked at once (it can sign in again),
+# unless this is false: then it is only logged. Keep it false until players have the MK8-online launcher that sends the
+# gamertag: older launchers send the Mii's name, and every player using one would be kicked.
+spoof_kick = false
 
 [tls]
 cert = "keys/lobby-cert.pem"
