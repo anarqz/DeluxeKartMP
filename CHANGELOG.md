@@ -13,7 +13,7 @@ For who runs a server. Players update nothing: MK8-online 0.8.0 and 0.9.2 play o
   its own beside that key (`.sdk`, `.sdk.network`), so the key's folder has to be writable.
 - Every release has `nx-patch.zip`, the patch for the game on a Nintendo Switch (`nx/`).
 - A player whose game calls the server without end is named in the log. Nobody is put out for it.
-- Built on NobodyPlaysLonelyNow 031e88e, with the NEX protocol from [nex-protocol](https://github.com/anarqz/nex-protocol).
+- Built on NobodyPlaysLonelyNow f5cb212, with the NEX protocol from [nex-protocol](https://github.com/anarqz/nex-protocol).
   Building needs Rust 1.89.
 
 ## 0.4.5
