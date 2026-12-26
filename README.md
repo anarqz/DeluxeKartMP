@@ -74,6 +74,12 @@ stays in `claimed`.
 
 It is personal data, like the registry: keep backups private.
 
+## Players' names
+
+Others see each player by the gamertag of their account, on friend cards and in rooms, whatever name their game says. A game that
+says another one plays on: MK8-online names the player after the Mii. The server's log has both names. With
+`DELUXEKARTMP_NAME_KICK=1` in its environment the server ends that game's connection instead.
+
 ## Build
 
     git submodule update --init

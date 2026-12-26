@@ -101,8 +101,15 @@ pub fn game(args: &[String]) -> NexGame {
         kind,
         rooms,
         // Others are shown each player by its gamertag, never by a name typed into its game ([`names`]).
-        common_data: Some(Arc::new(names::check)),
+        common_data: Some(Arc::new(if kick() { names::check } else { names::gamertag })),
     }
+}
+
+/// `DELUXEKARTMP_NAME_KICK=1`: a game that shows its player by another name than the gamertag is kicked (the engine does it,
+/// unless `[nex] spoof_kick = false`). Not without it: MK8-online 0.8.0 and 0.9.2 name the player after the Mii, so
+/// everybody whose Mii has another name would be put out.
+fn kick() -> bool {
+    std::env::var("DELUXEKARTMP_NAME_KICK").is_ok_and(|v| v == "1")
 }
 
 #[cfg(test)]
