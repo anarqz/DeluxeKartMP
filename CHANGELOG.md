@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.0
+
+For who runs a server. Players update nothing: MK8-online 0.8.0 and 0.9.2 play on it, together. Settings, keys, `vr.db` and
+`registry.db` stay as they are, and 0.4.5 still opens them afterwards.
+
+- Others see each player by the gamertag of their account, on friend cards and in rooms, whatever name their game says. The
+  server's log has both. `[nex] spoof_kick = true` also ends the connection of a game that says another name; leave it out, since
+  MK8-online names the player after the Mii.
+- The seat server checks passes and announces itself with the [Infinity SDK](https://github.com/InfinityMP/infinity-sdk). A pass
+  that names another game is refused, and the file of the announce key can hold an app's secret instead. The server writes files of
+  its own beside that key (`.sdk`, `.sdk.network`), so the key's folder has to be writable.
+- Every release has `nx-patch.zip`, the patch for the game on a Nintendo Switch (`nx/`).
+- A player whose game calls the server without end is named in the log. Nobody is put out for it.
+- Built on NobodyPlaysLonelyNow 031e88e, with the NEX protocol from [nex-protocol](https://github.com/anarqz/nex-protocol).
+  Building needs Rust 1.89.
+
 ## 0.4.5
 
 - Built on NobodyPlaysLonelyNow 13b7890: `[identity] also_issuer` accepts tokens signed under the Identity Provider's
