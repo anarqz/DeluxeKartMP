@@ -87,7 +87,11 @@ says another one plays on: MK8-online names the player after the Mii. The server
     cargo build --release --manifest-path rust/Cargo.toml
 
 The program is `rust/target/release/server`. `rust/rules` holds what is this game's own (names, sign-in, VR); all the
-rest is the shared [NobodyPlaysLonelyNow](https://github.com/InfinityMP/NobodyPlaysLonelyNow) engine in `npln/`.
+rest is [NobodyPlaysLonelyNow](https://github.com/InfinityMP/NobodyPlaysLonelyNow), in `npln/`, on
+[nex-protocol](https://github.com/anarqz/nex-protocol).
+
+`infinity.json` and `infinity-texts.json` go into every release: they tell the Infinity Launcher where MK8-online is and which
+settings it has.
 
 ## Rules
 

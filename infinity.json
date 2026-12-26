@@ -1,0 +1,1184 @@
+{
+  "format": 1,
+  "server_file": "{data}/infinity-server.json",
+  "group_icons": {
+    "Video": "monitor",
+    "Audio": "volume",
+    "Controls and language": "gamepad",
+    "Experimental": "flag",
+    "Display": "monitor",
+    "Graphics": "eye",
+    "Sound": "volume",
+    "Controls": "gamepad"
+  },
+  "stage": "released",
+  "channel": "official",
+  "name": "Mario Kart 8 Deluxe",
+  "short_name": "MK8DX",
+  "version": "0.8.0",
+  "tile_seed": "#6",
+  "accent": "#ff4f8b",
+  "repo": "Vnnc1/MK8-online",
+  "accepted_repos": [
+    "Vnnc1/MK8-online",
+    "InfinityMP/MK8-online"
+  ],
+  "known_repos": [],
+  "protocol": "recomplauncher",
+  "play": {
+    "args": [
+      "--play"
+    ]
+  },
+  "launch_adapter": "mk8-online",
+  "proof": [
+    "Launcher.exe",
+    "portable.txt"
+  ],
+  "data_places": [
+    "{install}/portable/data"
+  ],
+  "layouts": [
+    {
+      "proof": [
+        "Launcher.exe",
+        "mk8-online.json"
+      ],
+      "data": "{json:mk8-online.json:home}/data"
+    }
+  ],
+  "disk_bytes": 34359738368,
+  "memory_bytes": 17179869184,
+  "setup_minutes": 30,
+  "update_rebuilds": true,
+  "packages": {
+    "windows-x64": [
+      {
+        "repo": "Vnnc1/MK8-online",
+        "tag": "v0.8.0",
+        "name": "MK8-online-0.8.0-windows-x64-portable.zip",
+        "size": 54238726,
+        "sha256": "cff4b345739f786de7471d9e30a45808b5f46ac1893eccc6286494c2ccf7958a",
+        "kind": "zip",
+        "avx2": false
+      }
+    ],
+    "linux-x64": [
+      {
+        "repo": "Vnnc1/MK8-online",
+        "tag": "v0.8.0",
+        "name": "MK8-online-0.8.0-linux-x86_64.AppImage",
+        "size": 49637880,
+        "sha256": "ab5d4828e63cc7ead2bd4fd0087439dd1b83c2a02ccf4759ad21fb75b16b11bb",
+        "kind": "appimage",
+        "avx2": false
+      }
+    ]
+  },
+  "mods": {
+    "gamebanana": 6507,
+    "dir": "{data}/user-no-mii/mods",
+    "markers": [
+      "romfs"
+    ],
+    "list": {
+      "file": "{mods}/mods.ini",
+      "style": "per-mod"
+    }
+  },
+  "recomp": {
+    "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+    "format": 1,
+    "name": "MK8-online",
+    "repo": "Vnnc1/MK8-online",
+    "inputs": [
+      {
+        "id": "game",
+        "label": "Mario Kart 8 Deluxe (base game NSP/NSZ)",
+        "role": "game",
+        "formats": [
+          {
+            "type": "file",
+            "extensions": [
+              "nsp",
+              "nsz"
+            ],
+            "requires": [
+              "prod_keys"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "update",
+        "label": "Update 4.0.1 (NSP/NSZ)",
+        "role": "update",
+        "formats": [
+          {
+            "type": "file",
+            "extensions": [
+              "nsp",
+              "nsz"
+            ],
+            "requires": [
+              "prod_keys"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prod_keys",
+        "label": "prod.keys from your console",
+        "role": "key",
+        "shared": "switch.prod-keys"
+      },
+      {
+        "id": "dlc1",
+        "label": "Booster Course Pass (optional NSP/NSZ)",
+        "role": "dlc",
+        "optional": true,
+        "formats": [
+          {
+            "type": "file",
+            "extensions": [
+              "nsp",
+              "nsz"
+            ],
+            "requires": [
+              "prod_keys"
+            ]
+          }
+        ]
+      }
+    ],
+    "prepare": {
+      "program": [
+        "Launcher.exe",
+        "MK8-online-0.8.0-linux-x86_64.AppImage",
+        "AppRun"
+      ],
+      "args": [
+        "--prepare",
+        "--data-dir",
+        "{data}",
+        "--base={input:game}",
+        "--update={input:update}",
+        "--keys={input:prod_keys}",
+        "--dlc={input:dlc1}"
+      ],
+      "label": "Importing your game and building MK8-online",
+      "done": [
+        "{data}/candidate.json"
+      ],
+      "keeps_copy": true
+    },
+    "start": {
+      "program": [
+        "Launcher.exe",
+        "MK8-online-0.8.0-linux-x86_64.AppImage",
+        "AppRun"
+      ],
+      "args": [
+        "--data-dir",
+        "{data}"
+      ]
+    },
+    "saves": [
+      "{data}/user*/save",
+      "{data}/user*/mk8d.ini",
+      "{data}/mii-profile.json",
+      "{data}/profiles"
+    ],
+    "exit_codes": {
+      "0": "ok"
+    },
+    "system": {
+      "windows": {
+        "version": "10",
+        "graphics": {
+          "vulkan": "1.3"
+        }
+      },
+      "linux": {
+        "glibc": "2.39",
+        "graphics": {
+          "vulkan": "1.3"
+        }
+      }
+    },
+    "config": [
+      {
+        "id": "main",
+        "format": "ini",
+        "file": [
+          {
+            "path": "{data}/user-no-mii/mk8d.ini"
+          }
+        ]
+      }
+    ],
+    "folders": {
+      "saves": [
+        {
+          "path": "{data}/user-no-mii/save"
+        }
+      ],
+      "mods": [
+        {
+          "path": "{data}/user-no-mii/mods"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "id": "Video"
+      },
+      {
+        "id": "Audio"
+      },
+      {
+        "id": "Controls and language"
+      },
+      {
+        "id": "Experimental",
+        "advanced": true
+      }
+    ],
+    "settings": [
+      {
+        "id": "theme",
+        "group": "Video",
+        "label": "Menu theme",
+        "help": "The look of the game's own settings menu.",
+        "choices": [
+          {
+            "label": "Native",
+            "set": {
+              "theme": "Native"
+            }
+          },
+          {
+            "label": "Neon",
+            "set": {
+              "theme": "Neon"
+            }
+          },
+          {
+            "label": "Glacier",
+            "set": {
+              "theme": "Glacier"
+            }
+          },
+          {
+            "label": "Ember",
+            "set": {
+              "theme": "Ember"
+            }
+          }
+        ],
+        "defaults": {
+          "theme": "Native"
+        }
+      },
+      {
+        "id": "aspect",
+        "group": "Video",
+        "label": "Aspect ratio",
+        "help": "Stretch distorts the image; Original 16:9 keeps black bars. Experimental Ultrawide shows more scenery in solo races, from 16:9 to 32:9.",
+        "choices": [
+          {
+            "label": "Stretch",
+            "set": {
+              "aspect": "unlocked"
+            }
+          },
+          {
+            "label": "Original 16:9",
+            "set": {
+              "aspect": "original"
+            }
+          },
+          {
+            "label": "Ultrawide (experimental)",
+            "set": {
+              "aspect": "ultrawide"
+            }
+          }
+        ],
+        "defaults": {
+          "aspect": "original"
+        }
+      },
+      {
+        "id": "camera_distance",
+        "group": "Video",
+        "label": "Driving camera distance",
+        "help": "75% to 150% in supported races and battles with one local player. 100% is the original distance.",
+        "slider": {
+          "key": "camera_distance",
+          "min": 75,
+          "max": 150,
+          "step": 5,
+          "format": "%d"
+        },
+        "defaults": {
+          "camera_distance": "100"
+        }
+      },
+      {
+        "id": "split_screen_60fps",
+        "group": "Video",
+        "label": "60 FPS in 3–8 player split-screen",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "split_screen_60fps": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "split_screen_60fps": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "split_screen_60fps": "0"
+        }
+      },
+      {
+        "id": "bloom",
+        "group": "Video",
+        "label": "Bloom",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "bloom": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "bloom": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "bloom": "1"
+        }
+      },
+      {
+        "id": "fullscreen",
+        "group": "Video",
+        "label": "Window mode",
+        "help": "F11 or Alt+Enter toggles it in the game.",
+        "choices": [
+          {
+            "label": "Windowed",
+            "set": {
+              "fullscreen": "0"
+            }
+          },
+          {
+            "label": "Fullscreen",
+            "set": {
+              "fullscreen": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "fullscreen": "0"
+        }
+      },
+      {
+        "id": "auto_hide_cursor",
+        "group": "Video",
+        "label": "Auto-hide cursor",
+        "help": "Hides the mouse pointer after two seconds of inactivity in fullscreen.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "auto_hide_cursor": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "auto_hide_cursor": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "auto_hide_cursor": "1"
+        }
+      },
+      {
+        "id": "frame_skipping",
+        "group": "Video",
+        "label": "Frame skipping",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "frame_skipping": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "frame_skipping": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "frame_skipping": "0"
+        }
+      },
+      {
+        "id": "show_fps",
+        "group": "Video",
+        "label": "Show FPS",
+        "help": "Shows the game and display frame rates.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "show_fps": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "show_fps": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "show_fps": "0"
+        }
+      },
+      {
+        "id": "show_memory",
+        "group": "Video",
+        "label": "Show memory use",
+        "help": "Shows how much memory the game is using.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "show_memory": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "show_memory": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "show_memory": "0"
+        }
+      },
+      {
+        "id": "resolution",
+        "group": "Video",
+        "label": "Internal resolution",
+        "help": "What the game draws at. Lower values reduce detail; Dynamic adapts the resolution.",
+        "choices": [
+          {
+            "label": "25%",
+            "set": {
+              "resolution": "25%"
+            }
+          },
+          {
+            "label": "50%",
+            "set": {
+              "resolution": "50%"
+            }
+          },
+          {
+            "label": "75%",
+            "set": {
+              "resolution": "75%"
+            }
+          },
+          {
+            "label": "Match display",
+            "set": {
+              "resolution": "match"
+            }
+          },
+          {
+            "label": "Dynamic",
+            "set": {
+              "resolution": "dynamic"
+            }
+          },
+          {
+            "label": "1x (1080p)",
+            "set": {
+              "resolution": "1"
+            }
+          },
+          {
+            "label": "2x",
+            "set": {
+              "resolution": "2"
+            }
+          },
+          {
+            "label": "3x",
+            "set": {
+              "resolution": "3"
+            }
+          },
+          {
+            "label": "4x",
+            "set": {
+              "resolution": "4"
+            }
+          }
+        ],
+        "defaults": {
+          "resolution": "match"
+        }
+      },
+      {
+        "id": "upscaler",
+        "group": "Video",
+        "label": "Upscaler",
+        "help": "FSR 3, FSR 4 and DLSS are experimental: FSR 4 requires AMD RDNA 4, DLSS an NVIDIA RTX card, and their components are installed from MK8-online's launcher.",
+        "choices": [
+          {
+            "label": "Bilinear",
+            "set": {
+              "upscaler": "bilinear"
+            }
+          },
+          {
+            "label": "AMD FSR 1",
+            "set": {
+              "upscaler": "fsr1"
+            }
+          },
+          {
+            "label": "AMD FSR 3.1.6",
+            "set": {
+              "upscaler": "fsr3"
+            }
+          },
+          {
+            "label": "AMD FSR 4.1.2",
+            "set": {
+              "upscaler": "fsr4"
+            }
+          },
+          {
+            "label": "NVIDIA DLSS Super Resolution",
+            "set": {
+              "upscaler": "dlss"
+            }
+          }
+        ],
+        "defaults": {
+          "upscaler": "fsr1"
+        }
+      },
+      {
+        "id": "antialias",
+        "group": "Video",
+        "label": "Anti-aliasing",
+        "help": "SMAA smooths jagged edges.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "antialias": "off"
+            }
+          },
+          {
+            "label": "SMAA",
+            "set": {
+              "antialias": "smaa"
+            }
+          }
+        ],
+        "defaults": {
+          "antialias": "off"
+        }
+      },
+      {
+        "id": "anisotropy",
+        "group": "Video",
+        "label": "Anisotropic filtering",
+        "choices": [
+          {
+            "label": "Game default",
+            "set": {
+              "anisotropy": "0"
+            }
+          },
+          {
+            "label": "2x",
+            "set": {
+              "anisotropy": "2"
+            }
+          },
+          {
+            "label": "4x",
+            "set": {
+              "anisotropy": "4"
+            }
+          },
+          {
+            "label": "8x",
+            "set": {
+              "anisotropy": "8"
+            }
+          },
+          {
+            "label": "16x",
+            "set": {
+              "anisotropy": "16"
+            }
+          }
+        ],
+        "defaults": {
+          "anisotropy": "0"
+        }
+      },
+      {
+        "id": "frame_gen",
+        "group": "Video",
+        "label": "Frame generation",
+        "help": "Adds display frames while keeping game speed the same.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "frame_gen": "off"
+            }
+          },
+          {
+            "label": "120 FPS",
+            "set": {
+              "frame_gen": "120"
+            }
+          }
+        ],
+        "defaults": {
+          "frame_gen": "off"
+        }
+      },
+      {
+        "id": "skip_intro",
+        "group": "Video",
+        "label": "Skip intro",
+        "help": "Skips the intro when starting the game.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "skip_intro": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "skip_intro": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "skip_intro": "0"
+        }
+      },
+      {
+        "id": "ahead_fast",
+        "group": "Video",
+        "label": "Prepare shaders at full speed",
+        "help": "Uses all CPU cores to prepare shaders on the next launch.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "ahead_fast": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "ahead_fast": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "ahead_fast": "0"
+        }
+      },
+      {
+        "id": "volume",
+        "group": "Audio",
+        "label": "Volume",
+        "help": "From 0 to 2 (200%); above 1 amplifies the signal.",
+        "slider": {
+          "key": "volume",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "format": "%g"
+        },
+        "defaults": {
+          "volume": "1"
+        }
+      },
+      {
+        "id": "reverb",
+        "group": "Audio",
+        "label": "Reverb",
+        "help": "Enables or disables game audio reverb.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "reverb": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "reverb": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "reverb": "1"
+        }
+      },
+      {
+        "id": "movie_audio",
+        "group": "Audio",
+        "label": "Movie audio",
+        "help": "Plays audio in game videos.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "movie_audio": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "movie_audio": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "movie_audio": "1"
+        }
+      },
+      {
+        "id": "mute_in_background",
+        "group": "Audio",
+        "label": "Mute in background",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "mute_in_background": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "mute_in_background": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "mute_in_background": "0"
+        }
+      },
+      {
+        "id": "course_music",
+        "group": "Audio",
+        "label": "Course music",
+        "help": "When off, course music is silent, online too. Effects, voices and menus keep playing.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "course_music": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "course_music": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "course_music": "1"
+        }
+      },
+      {
+        "id": "dualsense_hd",
+        "group": "Controls and language",
+        "label": "DualSense HD Rumble (USB)",
+        "help": "Windows: the DualSense's HD rumble over USB through RenHDrum, which MK8-online's launcher downloads when the game starts.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "dualsense_hd": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "dualsense_hd": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "dualsense_hd": "0"
+        }
+      },
+      {
+        "id": "rumble_intensity",
+        "group": "Controls and language",
+        "label": "Rumble intensity",
+        "help": "0% turns rumble off. Unset, it is 50% for DualSense HD over USB and 25% for other controllers.",
+        "slider": {
+          "key": "rumble_intensity",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "format": "%d"
+        },
+        "defaults": {
+          "rumble_intensity": "25"
+        }
+      },
+      {
+        "id": "home_opens_menu",
+        "group": "Controls and language",
+        "label": "Home opens settings",
+        "help": "Off: Home is left to the system (Steam); Select+Start, F1 and the wrench still open settings.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "home_opens_menu": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "home_opens_menu": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "home_opens_menu": "1"
+        }
+      },
+      {
+        "id": "language",
+        "group": "Controls and language",
+        "label": "Game language",
+        "help": "Game language, independent of the launcher.",
+        "choices": [
+          {
+            "label": "Automatic",
+            "set": {
+              "language": "auto"
+            }
+          },
+          {
+            "label": "日本語",
+            "set": {
+              "language": "ja"
+            }
+          },
+          {
+            "label": "English",
+            "set": {
+              "language": "en-US"
+            }
+          },
+          {
+            "label": "Español (España)",
+            "set": {
+              "language": "es"
+            }
+          },
+          {
+            "label": "Español (Latinoamérica)",
+            "set": {
+              "language": "es-419"
+            }
+          },
+          {
+            "label": "Português (Portugal)",
+            "set": {
+              "language": "pt"
+            }
+          },
+          {
+            "label": "Français",
+            "set": {
+              "language": "fr"
+            }
+          },
+          {
+            "label": "Deutsch",
+            "set": {
+              "language": "de"
+            }
+          },
+          {
+            "label": "Italiano",
+            "set": {
+              "language": "it"
+            }
+          },
+          {
+            "label": "Nederlands",
+            "set": {
+              "language": "nl"
+            }
+          },
+          {
+            "label": "Русский",
+            "set": {
+              "language": "ru"
+            }
+          },
+          {
+            "label": "한국어",
+            "set": {
+              "language": "ko"
+            }
+          },
+          {
+            "label": "简体中文",
+            "set": {
+              "language": "zh-CN"
+            }
+          },
+          {
+            "label": "繁體中文",
+            "set": {
+              "language": "zh-TW"
+            }
+          }
+        ],
+        "defaults": {
+          "language": "auto"
+        }
+      },
+      {
+        "id": "prompts",
+        "group": "Controls and language",
+        "label": "Button icons",
+        "help": "The symbols shown for controls. This does not change physical button bindings.",
+        "choices": [
+          {
+            "label": "Automatic",
+            "set": {
+              "prompts": "auto"
+            }
+          },
+          {
+            "label": "Nintendo",
+            "set": {
+              "prompts": "nintendo"
+            }
+          },
+          {
+            "label": "Xbox",
+            "set": {
+              "prompts": "xbox"
+            }
+          },
+          {
+            "label": "PlayStation",
+            "set": {
+              "prompts": "playstation"
+            }
+          }
+        ],
+        "defaults": {
+          "prompts": "auto"
+        }
+      },
+      {
+        "id": "stick_deadzone",
+        "group": "Controls and language",
+        "label": "Stick dead zone (%)",
+        "help": "Ignores small movements near the center of both sticks. It applies to all controllers.",
+        "slider": {
+          "key": "stick_deadzone",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "format": "%d"
+        },
+        "defaults": {
+          "stick_deadzone": "10"
+        }
+      },
+      {
+        "id": "eight_players",
+        "group": "Experimental",
+        "label": "5–8 player local split-screen",
+        "help": "Enables experimental 5–8 player local split-screen the next time the game opens.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "eight_players": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "eight_players": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "eight_players": "0"
+        }
+      },
+      {
+        "id": "parallel_record",
+        "group": "Experimental",
+        "label": "Multithreaded command recording",
+        "help": "Records Vulkan commands and builds descriptor sets on helper threads. Already on with 5–8 players. Off with DLSS or FSR.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "parallel_record": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "parallel_record": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "parallel_record": "0"
+        }
+      },
+      {
+        "id": "prefetch_thread",
+        "group": "Experimental",
+        "label": "Shader prefetch on its own thread",
+        "help": "Prepares shaders and pipelines on their own thread while the frame is translated. Already on with 5–8 players.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "prefetch_thread": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "prefetch_thread": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "prefetch_thread": "0"
+        }
+      },
+      {
+        "id": "chunk_submit",
+        "group": "Experimental",
+        "label": "Send the frame to the GPU in chunks",
+        "help": "Sends the frame to the GPU every 300 draws so it starts sooner. Already on with 5–8 players.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "chunk_submit": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "chunk_submit": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "chunk_submit": "0"
+        }
+      },
+      {
+        "id": "occlusion_visible",
+        "group": "Experimental",
+        "label": "Draw pending occlusion without waiting",
+        "help": "Opaque objects whose occlusion is not measured yet are drawn instead of waiting for the GPU. Already on with 5–8 players.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "occlusion_visible": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "occlusion_visible": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "occlusion_visible": "0"
+        }
+      },
+      {
+        "id": "occlusion_known",
+        "group": "Experimental",
+        "label": "Decide known occlusion without waiting",
+        "help": "Decides without waiting for the GPU when the occlusion result is already known. Already on with 5–8 players.",
+        "choices": [
+          {
+            "label": "Off",
+            "set": {
+              "occlusion_known": "0"
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "occlusion_known": "1"
+            }
+          }
+        ],
+        "defaults": {
+          "occlusion_known": "0"
+        }
+      }
+    ]
+  },
+  "texts": {
+    "name": "infinity-texts.json",
+    "size": 134935,
+    "sha256": "57316fb44d95ac3ee1b7fd1857a92f71a0d9b16fb1ed7b066ee4acd6a4442005"
+  }
+}

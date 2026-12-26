@@ -1,7 +1,8 @@
 # The release of the server and of the patch for the Switch (nx/README.md), built from source on GitHub's runners.
 #
 # Pushing the tag v<VERSION> tests and builds the server for Linux x86-64 and Windows, then publishes
-# deluxekartmp-server-<version>.zip, nx-patch.zip and SHA256SUMS, with that version's CHANGELOG.md entry as the notes.
+# deluxekartmp-server-<version>.zip, nx-patch.zip, infinity.json with its texts (what the Infinity Launcher reads of the game)
+# and SHA256SUMS, with that version's CHANGELOG.md entry as the notes. The server needs Rust 1.89, the runners have a newer one.
 # Run by hand, it only builds. The repository secret NX_KEY signs nx-patch.zip; only a tag's run gets it.
 name: Release
 
@@ -93,8 +94,9 @@ jobs:
           cp -r README.md LICENSE NOTICE.md CHANGELOG.md VERSION deploy "$root/"
           "$root/server" host --help > /dev/null
           zip -qr "dist/$root.zip" "$root"
-          cp built/nx-patch/nx-patch.zip dist/
-          (cd dist && sha256sum *.zip > SHA256SUMS && cat SHA256SUMS)
+          cp built/nx-patch/nx-patch.zip infinity.json infinity-texts.json dist/
+          [ "$(jq -r .texts.sha256 infinity.json)" = "$(sha256sum infinity-texts.json | cut -d" " -f1)" ] || { echo "infinity.json names other texts"; exit 1; }
+          (cd dist && sha256sum *.zip *.json > SHA256SUMS && cat SHA256SUMS)
           awk -v v="$v" '$1 == "##" { f = ($2 == v); next } f' CHANGELOG.md > notes.md
           grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no entry for $v"; exit 1; }
       - uses: actions/upload-artifact@v7
