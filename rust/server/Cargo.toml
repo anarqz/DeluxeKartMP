@@ -13,3 +13,6 @@ path = "src/main.rs"
 deluxekartmp-rules = { path = "../rules" }
 npln-server.workspace = true
 tokio.workspace = true
+
+[dev-dependencies]
+serde_json = "1"

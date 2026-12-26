@@ -312,6 +312,7 @@ version = "0.4.5"
 dependencies = [
  "deluxekartmp-rules",
  "npln-server",
+ "serde_json",
  "tokio",
 ]
 
