@@ -1,11 +1,11 @@
 # The DeluxeKartMP server (`server host`), built from this checkout (with npln/: git submodule update --init).
 # Used by compose.yaml at the repo root.
 
+# Rust 1.89 or newer: docker build --pull fetches the newest
 FROM rust:1-bookworm AS build
 WORKDIR /src
 COPY rust/ rust/
 COPY npln/rust/ npln/rust/
-COPY npln/contracts/ npln/contracts/
 RUN --mount=type=cache,id=deluxekartmp-cargo-registry,target=/usr/local/cargo/registry \
     --mount=type=cache,id=deluxekartmp-cargo-target,target=/src/rust/target \
     cargo build --release --locked --manifest-path rust/Cargo.toml -p deluxekartmp-server \

@@ -3,6 +3,7 @@ name = "deluxekartmp-server"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+rust-version.workspace = true
 
 [[bin]]
 # The DeluxeKartMP server: `server` (Linux), `server.exe` (Windows).
@@ -12,6 +13,7 @@ path = "src/main.rs"
 [dependencies]
 deluxekartmp-rules = { path = "../rules" }
 npln-server.workspace = true
+seat.workspace = true
 tokio.workspace = true
 
 [dev-dependencies]

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 anarqz and contributors. Part of DeluxeKartMP: https://github.com/InfinityMP/DeluxeKartMP
 // Free software under the GNU AGPL v3 or later (LICENSE). Built on NobodyPlaysLonelyNow by anarqz,
 // https://github.com/InfinityMP/NobodyPlaysLonelyNow (its additional terms: npln/ADDITIONAL-TERMS.md).
-//! DeluxeKartMP on the shared NPLN engine: its names ([`PRODUCT`]), how the game signs in, its players' VR ([`vr`]),
+//! DeluxeKartMP on NobodyPlaysLonelyNow's server: its names ([`PRODUCT`]), how the game signs in, its players' VR ([`vr`]),
 //! and the gamertag as the only name others see ([`names`]).
 
 pub mod names;
@@ -101,20 +101,24 @@ pub fn game(args: &[String]) -> NexGame {
         kind,
         rooms,
         // Others are shown each player by its gamertag, never by a name typed into its game ([`names`]).
-        common_data: Some(Arc::new(if kick() { names::check } else { names::gamertag })),
+        common_data: Some(Arc::new(names::check)),
+        // Kicked for another name only where `[nex] spoof_kick = true` says so. MK8-online 0.8.0 and 0.9.2 name the
+        // player after the Mii, so everybody whose Mii has another name would be put out.
+        spoof_kick_default: false,
     }
-}
-
-/// `DELUXEKARTMP_NAME_KICK=1`: a game that shows its player by another name than the gamertag is kicked (the engine does it,
-/// unless `[nex] spoof_kick = false`). Not without it: MK8-online 0.8.0 and 0.9.2 name the player after the Mii, so
-/// everybody whose Mii has another name would be put out.
-fn kick() -> bool {
-    std::env::var("DELUXEKARTMP_NAME_KICK").is_ok_and(|v| v == "1")
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A server whose settings say nothing of names puts nobody out for one, and still shows others the gamertag.
+    #[test]
+    fn nobody_is_kicked_for_a_name_by_default() {
+        let game = game(&["--version".into()]);
+        assert!(!game.spoof_kick_default);
+        assert!(game.common_data.is_some());
+    }
 
     #[test]
     fn a_search_for_a_race_carries_the_vr() {

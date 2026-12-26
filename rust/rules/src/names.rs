@@ -47,18 +47,6 @@ pub fn check(gamertag: &str, data: &[u8]) -> Named {
     Named::Other { claimed, fixed }
 }
 
-/// [`check`] for whoever is not to be kicked for it: the card names the player by `gamertag` whatever it said, and the
-/// name it said is in the log.
-pub fn gamertag(gamertag: &str, data: &[u8]) -> Named {
-    Named::Gamertag(match check(gamertag, data) {
-        Named::Gamertag(card) => card,
-        Named::Other { claimed, fixed } => {
-            eprintln!("another name than the gamertag, shown by the gamertag: {gamertag} said {claimed}");
-            fixed
-        }
-    })
-}
-
 /// Names the card after `gamertag`: the account's nickname in full, the Mii cut to its 10 characters.
 fn name(card: &mut [u8], gamertag: &str) {
     let nickname = &mut card[NICKNAME..NICKNAME + NICKNAME_SIZE];
@@ -133,15 +121,6 @@ mod tests {
         let mut tail = card("Halochist8", "Halochist8742");
         tail[NICKNAME + 20] = b'x';
         assert!(matches!(check("Halochist8742", &tail), Named::Other { .. }));
-    }
-
-    /// What today's MK8-online sends: nobody is put out for it, and others still read the gamertag alone.
-    #[test]
-    fn a_mii_with_another_name_plays_on_under_the_gamertag() {
-        for data in [card("Slur", "Slur"), card("Halochist8", "Halochist8742"), vec![1, 2, 3]] {
-            let Named::Gamertag(shown) = gamertag("Halochist8742", &data) else { panic!("kicked") };
-            assert_eq!((nickname(&shown), mii_name(&shown)), ("Halochist8742".into(), "Halochist8".into()));
-        }
     }
 
     #[test]

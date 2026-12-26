@@ -1,4 +1,5 @@
-# The DeluxeKartMP server: what is the game's own, on the shared NPLN engine (../npln, a git submodule).
+# The DeluxeKartMP server: what is the game's own, on the NEX protocol and the seat server of NobodyPlaysLonelyNow
+# (../npln, a git submodule).
 [workspace]
 resolver = "2"
 members = ["rules", "server"]
@@ -7,8 +8,11 @@ members = ["rules", "server"]
 version = "0.4.5"   # = VERSION
 edition = "2021"
 license = "AGPL-3.0-or-later"
+rust-version = "1.89"   # what the Infinity SDK, in npln/, asks for
 
 [workspace.dependencies]
-product = { path = "../npln/rust/product" }
+# The same `rev` as in ../npln/rust/Cargo.toml, all 40 characters, or there are two of it, which don't fit together.
+product = { git = "https://github.com/anarqz/npln-protocol", rev = "6a7b0948b82195077e0d5eaca018f10bed2da68a" }
+seat = { path = "../npln/rust/seat" }
 npln-server = { path = "../npln/rust/server" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

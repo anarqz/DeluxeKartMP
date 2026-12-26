@@ -78,12 +78,12 @@ It is personal data, like the registry: keep backups private.
 
 Others see each player by the gamertag of their account, on friend cards and in rooms, whatever name their game says. A game that
 says another one plays on: MK8-online names the player after the Mii. The server's log has both names. With
-`DELUXEKARTMP_NAME_KICK=1` in its environment the server ends that game's connection instead.
+`spoof_kick = true` under `[nex]` in its settings the server ends that game's connection instead.
 
 ## Build
 
     git submodule update --init
-    cargo test --manifest-path rust/Cargo.toml
+    cargo test --manifest-path rust/Cargo.toml          # Rust 1.89 or newer
     cargo build --release --manifest-path rust/Cargo.toml
 
 The program is `rust/target/release/server`. `rust/rules` holds what is this game's own (names, sign-in, VR); all the
