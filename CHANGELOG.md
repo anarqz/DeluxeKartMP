@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.1
+
+For who plays on a Nintendo Switch. Everybody else updates nothing: MK8-online 0.8.0 and 0.9.2 play on it as on 0.5.0. A server on
+0.5.0 can stay on it. Settings, keys, `vr.db` and `registry.db` stay as they are, and 0.5.0 still opens them afterwards.
+
+- The patch for the Nintendo Switch (`nx-patch.zip`) has no server's address in it any more. The game asks Infinity's list where the
+  servers are, each time it goes online, and plays on the one that the player chose while it is listed, or else on an official
+  one. The patch of 0.5.0 goes to an address that it was built with when no server was chosen, so update it.
+- `deploy/server.toml.example` names no server of ours.
+- Built on NobodyPlaysLonelyNow 181b8b9, with the Infinity SDK 6205cf7.
+
 ## 0.5.0
 
 For who runs a server. Players update nothing: MK8-online 0.8.0 and 0.9.2 play on it, together. Settings, keys, `vr.db` and

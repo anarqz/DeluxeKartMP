@@ -60,6 +60,4 @@ key = "keys/lobby-key.pem"
 # [announce]
 # endpoint = "https://play.example.net"    # https only: the launcher refuses plain http
 # beholder_url = "https://beholder.infinitymp.dev"
-# (Infinity's official server: endpoint "https://deluxekartmp.infinitymp.dev", with its first address,
-# "https://deluxekartmp.anarqz.dev", in also_accept: launchers that still have that address keep joining.)
 # region = "sa-east"

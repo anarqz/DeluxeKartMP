@@ -5,7 +5,7 @@ resolver = "2"
 members = ["rules", "server"]
 
 [workspace.package]
-version = "0.5.0"   # = VERSION
+version = "0.5.1"   # = VERSION
 edition = "2021"
 license = "AGPL-3.0-or-later"
 rust-version = "1.89"   # what the Infinity SDK, in npln/, asks for
