@@ -1,4 +1,4 @@
-# DeluxeKartMP for the Switch
+# MK8-Online for the Switch
 
 The patch that lets the game on a Nintendo Switch play on DeluxeKartMP servers, together with the players on a PC. The
 Infinity app for the Switch installs it, signs the player in and lets them choose a server.

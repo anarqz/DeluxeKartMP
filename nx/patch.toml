@@ -1,6 +1,7 @@
 # The patch for the Switch, made with the Infinity SDK's kit (infinity-sdk/switch/README.md explains every setting).
-name = "DeluxeKartMP"
+name = "MK8-Online"
 version_file = "../VERSION"
+# Infinity's directory has the servers under this name.
 app = "deluxekartmp"
 game_id = "0100152000022000"
 files = "content:/"
