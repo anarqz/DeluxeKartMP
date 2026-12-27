@@ -1,6 +1,6 @@
 # The release of the server and of the patch for the Switch (nx/README.md), built from source on GitHub's runners.
 #
-# Pushing the tag v<VERSION> tests and builds the server for Linux x86-64 and Windows, then publishes
+# Pushing the tag v<VERSION> tests and builds the server for Linux x86-64 and Windows, then makes a DRAFT release with
 # deluxekartmp-server-<version>.zip, nx-patch.zip, infinity.json with its texts (what the Infinity Launcher reads of the game)
 # and SHA256SUMS, with that version's CHANGELOG.md entry as the notes. The server needs Rust 1.89, the runners have a newer one.
 # Run by hand, it only builds. The repository secret NX_KEY signs nx-patch.zip; only a tag's run gets it.
@@ -103,8 +103,8 @@ jobs:
         with:
           name: release
           path: dist/*
-      - name: Publish
+      - name: Draft release (a person publishes it)
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "DeluxeKartMP ${GITHUB_REF_NAME#v}" --notes-file notes.md dist/*
+        run: gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "DeluxeKartMP ${GITHUB_REF_NAME#v}" --notes-file notes.md dist/*
