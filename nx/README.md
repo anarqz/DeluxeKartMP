@@ -22,13 +22,15 @@ It never writes to the console's memory or to the game's files, and changes noth
 the game it stays offline.
 
 The app leaves two small files for it: `romfs/infinity/login.txt`, a key that is good for playing only, and
-`romfs/infinity/server.txt`, the server that the player chose. Without the second one it uses the server in `patch.toml`.
+`romfs/infinity/server.txt`, the server that the player chose or the closest one. No server is named in the patch: the game asks
+Infinity's directory where the servers are, each time it goes online. It plays on the one from the app while that is listed, or
+else on an official one.
 
 What belongs to this game, and not to the kit, is here:
 
 | | |
 |---|---|
-| `patch.toml` | which names and ports lead to the server, and how players sign in |
+| `patch.toml` | which of the game's names and ports lead to the server, and how players sign in |
 | `facts.toml` | numbers that tell this version of the game from any other, read from a copy of it with `build.py look` |
 | `game.h`, `game_test.h` | the rules for its names and its NAT check, and their tests |
 

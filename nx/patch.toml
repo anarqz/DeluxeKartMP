@@ -9,8 +9,8 @@ licence = "LICENSE"
 source = "https://github.com/anarqz/DeluxeKartMP"
 out = "../rust/target/nx"
 
-# Where players go who chose no other server. The seat server says where the game server is, and which authority to trust.
-server = "https://deluxekartmp.infinitymp.dev"
+# No server is named here: the game asks Infinity's directory for those of `app`. Such a server is a seat server, which says
+# where the game server is, and which authority to trust.
 certificate_name = "gamesync.npln.nintendo.net"
 sign_in = "seat"
 # No [[route]]: the rules are in game.h, because the game looks at the address inside the answers of the NAT check.
