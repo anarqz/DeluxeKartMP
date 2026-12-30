@@ -2,15 +2,20 @@
 
 ## 0.5.1
 
-For who plays on a Nintendo Switch. Everybody else updates nothing: MK8-online 0.8.0 and 0.9.2 play on it as on 0.5.0. A server on
-0.5.0 can stay on it. Settings, keys, `vr.db` and `registry.db` stay as they are, and 0.5.0 still opens them afterwards.
+For who plays on a Nintendo Switch, and for who runs a server with players of a CTGP Deluxe pack. MK8-online 0.8.0 and 0.9.2 play on
+it as on 0.5.0. Settings, keys, `vr.db` and `registry.db` stay as they are, and 0.5.0 still opens them afterwards.
 
 - The patch for the Nintendo Switch (`nx-patch.zip`) has no server's address in it any more, and is called MK8-Online now. The game
   asks Infinity's list where the servers are, each time it goes online, and plays on the one that the Infinity app left for it
   while that is listed, or else on an official one. The server's address in the patch of 0.5.0 is off: update the patch, or open
   the Infinity app once with the game closed before you play.
 - `deploy/server.toml.example` names no server of ours.
-- Built on NobodyPlaysLonelyNow 181b8b9, with the Infinity SDK 6205cf7.
+- Players whose CTGP Deluxe pack differs never meet: not in searches, rooms found by id or code, or joins. A launcher says its pack
+  with the seat (`content`, the pack's identity: up to 64 hex digits; another value is refused with `CONTENT_INVALID`), and
+  the server signs it into the ticket. Players who say none, on a PC or a Switch, meet each other as before. The room list
+  (`/seat/v1/lobbies`) still shows rooms of every pack.
+- The room list says what each player plays on (PC, Switch, PS5).
+- Built on NobodyPlaysLonelyNow e76d36a, with the Infinity SDK 6205cf7.
 
 ## 0.5.0
 
